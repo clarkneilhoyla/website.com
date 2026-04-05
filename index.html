@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comedy Night Live - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .hero {
+            min-height: 130vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('img/back.png') center center/cover no-repeat;
+            opacity: 0.6;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.8) 100%);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f5d106e5;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffd700;
+        }
+
+        .hero-content {
+            flex: 1;
+            display: flex;
+            position: relative;
+            z-index: 5;
+            padding: 20px 5%;
+            min-height: calc(100vh - 80px);
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: 1fr auto;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 20px;
+            position: relative;
+        }
+
+        .bg-left, .bg-right {
+            position: absolute;
+            top: -5%;
+            height: 110%;
+            width: 45%;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        .bg-left {
+            left: 20%;
+            background: url('img/c.png') center top/contain no-repeat;
+        }
+
+        .bg-right {
+            right: 20%;
+            background: url('img/d.png') center top/contain no-repeat;
+        }
+
+        .left-side {
+            grid-column: 1;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        .left-side img {
+            max-width: 100%;
+            height: auto;
+            max-height: 500px;
+            filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));
+        }
+
+        .center-area {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-images {
+            display: flex;
+            gap: 2px;
+            position: relative;
+            top: -50px;
+            
+            justify-content: center;
+        }
+
+        .top-images img {
+            height: 400px;
+            width: auto;
+            filter: drop-shadow(0 0 15px rgba(255,215,0,0.4));
+        }
+
+        .top-img-c {
+            margin-right: -10px;
+        }
+
+        .top-img-d {
+            margin-left: -50px;
+        }
+
+        .center-laugh {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .center-laugh img {
+            max-width: 650px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 30px rgba(255,215,0,0.5));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .right-side {
+            grid-column: 3;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        .right-side img {
+            max-width: 100%;
+            height: auto;
+            max-height: 450px;
+            animation: rotate 20s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bottom-circles {
+            grid-column: 1 / 4;
+            grid-row: 2;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            flex-wrap: wrap;
+            z-index: 1;
+        }
+
+        .circle-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #ffd700;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .circle-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .circle-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 024px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto auto;
+            }
+            .left-side, .center-area, .right-side, .bottom-circles {
+                grid-column: 1;
+            }
+            .left-side { grid-row: 1; }
+            .center-area { grid-row: 2; }
+            .right-side { grid-row: 3; }
+            .bottom-circles { grid-row: 4; }
+            .left-side img { max-height: 200px; }
+            .center-laugh img { max-width: 400px; }
+            .right-side img { max-height: 280px; }
+            .bg-left, .bg-right { display: none; }
+        }
+
+        .event-info {
+            padding: 80px 5%;
+            background: #0a0a0a;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ffd700;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,215,0,0.3);
+        }
+
+        .info-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid #ffd700;
+        }
+
+        .info-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .info-card p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .gallery {
+            padding: 60px 5%;
+            background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .footer {
+            padding: 40px 5%;
+            background: #050505;
+            text-align: center;
+            border-top: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 0.9rem;
+            }
+
+            .hero-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <nav class="navbar">
+            <div class="logo">Comedy Night Live</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="tickets.html">Tickets</a></li>
+                <li><a href="terms.html">About us & Terms</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <div class="hero-layout">
+                <div class="bg-left"></div>
+                <div class="bg-right"></div>
+                <div class="left-side">
+                    <img src="img/text.png" alt="Comedy Night Live">
+                </div>
+                <div class="center-area">
+                    <div class="center-laugh">
+                        <img src="img/laugh.png" alt="Laugh">
+                    </div>
+                </div>
+                <div class="right-side">
+                    <img src="img/disk.png" alt="Disk">
+                </div>
+                <div class="bottom-circles">
+                    <div class="circle-icon"><img src="img/Picture1.jpg" alt=""></div>
+                    <div class="circle-icon"><img src="img/Picture2.jpg" alt=""></div>
+                    <div class="circle-icon"><img src="img/Picture3.jpg" alt=""></div>
+                    <div class="circle-icon"><img src="img/Picture4.jpg" alt=""></div>
+                    <div class="circle-icon"><img src="img/Picture5.jpg" alt=""></div>
+                    <div class="circle-icon"><img src="img/Picture6.jpg" alt=""></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <p>&copy; 2026 Comedy Night Live. All rights reserved. | <a href="contact.html" style="color: #ffd700;">Contact Us</a></p>
+    </footer>
+</body>
+</html>
